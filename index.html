@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 6 Months, My Teerak 💕</title>
+
+  <!-- ===== Google Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Sacramento&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ===== Font Awesome ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ===== Tailwind CSS CDN ===== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:     '#FFF8F0',
+            blush:     '#FFB6C1',
+            rosegold:  '#C9956C',
+            crimson:   '#8B1A2D',
+            petal:     '#FADADD',
+            mauve:     '#E8A0B4',
+            goldlight: '#F5D5CB',
+          },
+          fontFamily: {
+            cursive:  ['Dancing Script', 'cursive'],
+            script:   ['Sacramento', 'cursive'],
+            body:     ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --cream:    #FFF8F0;
+      --blush:    #FFB6C1;
+      --rosegold: #C9956C;
+      --crimson:  #8B1A2D;
+      --petal:    #FADADD;
+      --mauve:    #E8A0B4;
+      --gold:     #D4AF87;
+    }
+
+    /* ===========================
+       BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream);
+      color: #4a2030;
+      overflow-x: hidden;
+    }
+
+    /* ===========================
+       FLOATING PARTICLE CANVAS
+    =========================== */
+    #particle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===========================
+       SECTION WRAPPERS
+    =========================== */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero-bg {
+      background: linear-gradient(160deg, #fff0f5 0%, #fadadd 40%, #ffe4ec 70%, #fff8f0 100%);
+      min-height: 100vh;
+    }
+
+    .hero-title {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      color: var(--crimson);
+      text-shadow: 0 2px 20px rgba(139,26,45,0.15);
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      color: var(--rosegold);
+    }
+
+    /* Typewriter */
+    #typewriter {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #b05070;
+      min-height: 2em;
+    }
+    #typewriter-cursor {
+      display: inline-block;
+      width: 2px; height: 1.2em;
+      background: var(--crimson);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Decorative divider */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem auto;
+      max-width: 320px;
+    }
+    .floral-divider::before,
+    .floral-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--mauve), transparent);
+    }
+
+    /* ===========================
+       STATS COUNTER
+    =========================== */
+    .counter-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,182,193,0.4);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px rgba(139,26,45,0.08);
+      padding: 1.5rem 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .counter-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(139,26,45,0.14);
+    }
+    .counter-number {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* ===========================
+       LDR MAP
+    =========================== */
+    .ldr-section {
+      background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 100%);
+    }
+    .map-container {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,182,193,0.35);
+      border-radius: 2rem;
+      box-shadow: 0 8px 40px rgba(139,26,45,0.07);
+    }
+    .city-badge {
+      background: linear-gradient(135deg, var(--crimson), #c0394e);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.5rem 1.4rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(139,26,45,0.28);
+    }
+    /* Plane animation */
+    #plane-icon {
+      position: absolute;
+      font-size: 1.6rem;
+      color: var(--crimson);
+      filter: drop-shadow(0 2px 6px rgba(139,26,45,0.3));
+      transition: none;
+      animation: fly-plane 5s ease-in-out infinite alternate;
+      top: 50%; transform: translateY(-50%);
+    }
+    @keyframes fly-plane {
+      0%   { left: 10%; }
+      100% { left: 82%; }
+    }
+
+    /* ===========================
+       GALLERY
+    =========================== */
+    .gallery-section {
+      background: var(--cream);
+    }
+    .polaroid {
+      background: #fff;
+      padding: 0.9rem 0.9rem 2.8rem;
+      border-radius: 4px;
+      box-shadow: 0 6px 24px rgba(139,26,45,0.10), 0 2px 6px rgba(0,0,0,0.06);
+      transition: transform 0.35s cubic-bezier(.25,.8,.25,1), box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.5deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1deg); }
+    .polaroid:nth-child(4) { transform: rotate(2.5deg); }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.06) translateY(-8px) !important;
+      box-shadow: 0 20px 48px rgba(139,26,45,0.20);
+      z-index: 10;
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.05rem;
+      color: var(--rosegold);
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* ===========================
+       ENVELOPE & LETTER
+    =========================== */
+    .envelope-section {
+      background: linear-gradient(160deg, #fce4ec 0%, #fff0f5 60%, #fadadd 100%);
+    }
+
+    /* --- Envelope --- */
+    .envelope-wrapper {
+      perspective: 1000px;
+      display: inline-block;
+    }
+    .envelope {
+      position: relative;
+      width: 340px;
+      height: 220px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .envelope:hover { transform: scale(1.03); }
+
+    /* Envelope body */
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #fff0f5, #fadadd);
+      border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(139,26,45,0.18);
+      overflow: hidden;
+    }
+
+    /* Bottom flap (V shape) */
+    .env-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(170deg, #ffe0e8, #ffc2ce);
+      clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+    }
+
+    /* Left / right side flaps */
+    .env-left {
+      position: absolute;
+      left: 0; top: 0;
+      width: 50%; height: 100%;
+      background: linear-gradient(135deg, #fce4ec, #ffb6c1);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .env-right {
+      position: absolute;
+      right: 0; top: 0;
+      width: 50%; height: 100%;
+      background: linear-gradient(225deg, #fce4ec, #ffb6c1);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+
+    /* Top flap – this is what "opens" */
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(160deg, #ffc2ce, #ff8fa3);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+    }
+    .envelope.open .env-flap {
+      transform: rotateX(-180deg);
+    }
+
+    /* Heart seal */
+    .env-seal {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.8rem;
+      z-index: 4;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .envelope.open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+    }
+
+    /* ---- Letter ---- */
+    .letter-container {
+      max-width: 480px;
+      margin: 0 auto;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s 0.3s;
+    }
+    .letter-container.open {
+      max-height: 800px;
+      opacity: 1;
+    }
+    .letter-paper {
+      background: #fffdf9;
+      border: 1px solid #f5d5cb;
+      border-radius: 12px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 8px 32px rgba(139,26,45,0.10);
+      position: relative;
+      overflow: hidden;
+    }
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 2.5rem; right: 2.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f5d5cb 20%, #f5d5cb 80%, transparent);
+    }
+    .letter-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        #fce4ec 28px
+      );
+      background-size: 100% 28px;
+      min-height: 340px;
+    }
+    .letter-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      line-height: 1.75rem;
+      color: #6b2039;
+    }
+    .letter-closing {
+      font-family: 'Sacramento', cursive;
+      font-size: 2rem;
+      color: var(--crimson);
+      margin-top: 1.2rem;
+    }
+
+    /* ===========================
+       MUSIC PLAYER
+    =========================== */
+    .player-section {
+      background: linear-gradient(135deg, #2a0a14 0%, #4a1020 50%, #2a0a14 100%);
+    }
+    .player-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,182,193,0.20);
+      border-radius: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+      padding: 2rem;
+      max-width: 380px;
+      margin: 0 auto;
+      color: #ffe4ec;
+    }
+
+    /* Vinyl */
+    .vinyl-wrapper {
+      position: relative;
+      width: 160px; height: 160px;
+      margin: 0 auto;
+    }
+    .vinyl {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at center,
+        #1a0a0e 0%, #2d0f18 18%, #8B1A2D 19%, #6b1222 30%,
+        #2d0f18 31%, #3a0f1a 45%, #8B1A2D 46%, #6b1222 48%,
+        #2d0f18 49%, #3a0f1a 65%, #8B1A2D 66%, #6b1222 68%,
+        #2d0f18 69%, #1a0a0e 100%);
+      box-shadow: 0 0 30px rgba(139,26,45,0.5);
+      animation: spin-vinyl 4s linear infinite;
+      animation-play-state: paused;
+      position: relative;
+    }
+    .vinyl.playing { animation-play-state: running; }
+    @keyframes spin-vinyl { to { transform: rotate(360deg); } }
+    .vinyl-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffc2ce, #ff8fa3);
+      box-shadow: 0 0 10px rgba(255,143,163,0.5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vinyl-center i { font-size: 0.85rem; color: var(--crimson); }
+
+    /* Needle */
+    .needle-wrapper {
+      position: absolute;
+      top: -8px; right: -16px;
+      width: 60px; height: 80px;
+      transform-origin: top right;
+      transition: transform 0.5s ease;
+      transform: rotate(-15deg);
+    }
+    .needle-wrapper.on-vinyl { transform: rotate(0deg); }
+    .needle-arm {
+      position: absolute;
+      top: 0; right: 8px;
+      width: 4px; height: 70px;
+      background: linear-gradient(180deg, #c9b89e, #8a7060);
+      border-radius: 2px;
+      transform-origin: top center;
+      transform: rotate(8deg);
+    }
+    .needle-tip {
+      position: absolute;
+      bottom: -4px; left: 50%;
+      transform: translateX(-50%);
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #e0d0c0;
+      box-shadow: 0 0 4px rgba(255,255,255,0.4);
+    }
+
+    /* Song info */
+    .song-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #ffe4ec;
+      text-align: center;
+    }
+    .song-artist {
+      font-size: 0.8rem;
+      color: #e8a0b4;
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      height: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blush), var(--crimson));
+      border-radius: 999px;
+      transition: width 0.5s linear;
+      width: 0%;
+    }
+
+    /* Control buttons */
+    .ctrl-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #fadadd;
+      font-size: 1.1rem;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .ctrl-btn:hover {
+      color: #fff;
+      background: rgba(255,182,193,0.15);
+      transform: scale(1.12);
+    }
+    .play-btn {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--blush), var(--crimson)) !important;
+      color: #fff !important;
+      font-size: 1.3rem !important;
+      box-shadow: 0 4px 20px rgba(139,26,45,0.5);
+    }
+    .play-btn:hover {
+      transform: scale(1.1) !important;
+      box-shadow: 0 6px 28px rgba(139,26,45,0.7) !important;
+    }
+
+    /* Time labels */
+    .time-label {
+      font-size: 0.72rem;
+      color: #e8a0b4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    .footer-bg {
+      background: linear-gradient(160deg, #2a0a14, #4a1020);
+      color: #fadadd;
+    }
+
+    /* ===========================
+       SCROLL REVEAL
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===========================
+       UTILITY
+    =========================== */
+    .section-heading {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: var(--crimson);
+      text-shadow: 0 2px 12px rgba(139,26,45,0.12);
+    }
+    .section-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--rosegold);
+    }
+    .tag-pill {
+      background: rgba(255,182,193,0.25);
+      border: 1px solid rgba(255,182,193,0.5);
+      border-radius: 999px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.75rem;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Mobile spacing */
+    @media (max-width: 640px) {
+      .envelope { width: 280px; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================
+     FLOATING PARTICLE CANVAS
+=========================== -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ====================================================
+     SECTION 1 – HERO
+==================================================== -->
+<section class="hero-bg flex flex-col items-center justify-center text-center px-6 py-24 min-h-screen">
+
+  <!-- Tag -->
+  <div class="tag-pill mb-6 reveal">✨ 6 Months of Pure Magic ✨</div>
+
+  <!-- Main title -->
+  <h1 class="hero-title reveal" style="transition-delay:0.1s">
+    Happy Half-Year Anniversary,<br/>My Teerak 💕
+  </h1>
+
+  <div class="floral-divider reveal" style="transition-delay:0.2s">
+    <i class="fa-solid fa-heart text-blush text-sm"></i>
+    <i class="fa-solid fa-star text-rosegold text-xs"></i>
+    <i class="fa-solid fa-heart text-blush text-sm"></i>
+  </div>
+
+  <!-- Typewriter -->
+  <p class="hero-subtitle reveal mb-4" style="transition-delay:0.25s">
+    Every second with you feels like a beautiful dream
+  </p>
+  <div class="reveal" style="transition-delay:0.3s">
+    <span id="typewriter"></span><span id="typewriter-cursor"></span>
+  </div>
+
+  <!-- Date badge -->
+  <div class="mt-10 reveal" style="transition-delay:0.4s">
+    <div class="inline-flex items-center gap-3 bg-white/60 backdrop-blur-md border border-blush/40 rounded-2xl px-6 py-3 shadow-lg">
+      <i class="fa-regular fa-calendar-heart text-crimson text-xl"></i>
+      <span class="font-body font-medium text-sm text-crimson/80 tracking-wide">Our story began — and it's only getting better</span>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-mauve text-xs animate-bounce">
+    <span class="font-body">Scroll down</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ====================================================
+     SECTION 2 – STATS COUNTER
+==================================================== -->
+<section class="py-20 px-6" style="background: linear-gradient(180deg, #fff0f5 0%, #fff8f0 100%);">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <span class="tag-pill mb-3 inline-block">Our Journey in Numbers</span>
+      <h2 class="section-heading">Six Months of Us</h2>
+      <p class="section-sub mt-2">Every moment counted, every heartbeat remembered</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+      <!-- 6 Months -->
+      <div class="counter-card text-center reveal" style="transition-delay:0.1s">
+        <i class="fa-solid fa-heart text-blush text-3xl mb-3"></i>
+        <div class="counter-number" id="cnt-months">0</div>
+        <p class="font-body text-sm text-rosegold font-medium tracking-widest uppercase mt-1">Months</p>
+        <p class="font-body text-xs text-mauve mt-1">of love & laughter</p>
+      </div>
+
+      <!-- ~180 Days -->
+      <div class="counter-card text-center reveal" style="transition-delay:0.2s">
+        <i class="fa-solid fa-sun text-rosegold text-3xl mb-3"></i>
+        <div class="counter-number" id="cnt-days">0</div>
+        <p class="font-body text-sm text-rosegold font-medium tracking-widest uppercase mt-1">Days</p>
+        <p class="font-body text-xs text-mauve mt-1">each one a treasure</p>
+      </div>
+
+      <!-- 4320+ Hours -->
+      <div class="counter-card text-center reveal" style="transition-delay:0.3s">
+        <i class="fa-solid fa-star text-crimson text-3xl mb-3"></i>
+        <div class="counter-number" id="cnt-hours">0</div>
+        <p class="font-body text-sm text-rosegold font-medium tracking-widest uppercase mt-1">Hours</p>
+        <p class="font-body text-xs text-mauve mt-1">thinking of you</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SECTION 3 – LDR MAP (Indonesia ✈️ Thailand)
+==================================================== -->
+<section class="ldr-section py-20 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <span class="tag-pill mb-3 inline-block">Long Distance, Deeper Love</span>
+      <h2 class="section-heading">Indonesia 💕 Thailand</h2>
+      <p class="section-sub mt-2">~3,900 km apart, yet hearts perfectly aligned</p>
+    </div>
+
+    <!-- Map card -->
+    <div class="map-container p-8 reveal">
+
+      <!-- City badges + flight path -->
+      <div class="relative flex items-center justify-between mb-4">
+
+        <!-- Jakarta -->
+        <div class="flex flex-col items-center gap-2 z-10">
+          <div class="city-badge">
+            <i class="fa-solid fa-location-dot mr-1"></i> Yogyakarta
+          </div>
+          <span class="font-cursive text-crimson/70 text-sm">Indonesia 🇮🇩</span>
+        </div>
+
+        <!-- Dotted path + plane -->
+        <div class="flex-1 relative mx-4" style="height:40px;">
+          <!-- Dotted line -->
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <path d="M10,20 Q150,5 290,20" stroke="#FFB6C1" stroke-width="2.5"
+                  fill="none" stroke-dasharray="8 6" />
+          </svg>
+          <!-- Moving plane -->
+          <span id="plane-icon"><i class="fa-solid fa-plane"></i></span>
+        </div>
+
+        <!-- Bangkok -->
+        <div class="flex flex-col items-center gap-2 z-10">
+          <div class="city-badge">
+            <i class="fa-solid fa-location-dot mr-1"></i> Nakhon Ratchasima
+          </div>
+          <span class="font-cursive text-crimson/70 text-sm">Thailand 🇹🇭</span>
+        </div>
+      </div>
+
+      <!-- Distance pill -->
+      <div class="text-center mt-6">
+        <div class="inline-flex items-center gap-3 bg-blush/20 border border-blush/40 rounded-2xl px-5 py-2.5">
+          <i class="fa-solid fa-route text-crimson"></i>
+          <span class="font-body text-sm font-medium text-crimson">~3,900 km between us — but zero distance in our hearts</span>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="mt-6 text-center">
+        <p class="font-cursive text-2xl text-crimson/80 italic">
+          "Distance means so little when someone means so much."
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================
+     SECTION 4 – PHOTO GALLERY (Polaroid)
+==================================================== -->
+<section class="gallery-section py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <span class="tag-pill mb-3 inline-block">Memory Lane</span>
+      <h2 class="section-heading">Our Favourite Moments</h2>
+      <p class="section-sub mt-2">Polaroids from the album of us</p>
+    </div>
+
+    <!-- Polaroid grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 px-2">
+
+      <!-- Photo 1 -->
+      <!-- INSERT YOUR PHOTO PATH HERE, e.g., src="images/photo1.jpg" -->
+      <div class="polaroid reveal" style="transition-delay:0.1s">
+        <img src="images/foto1.png" alt="Memory 1" loading="lazy" />
+        <p class="polaroid-caption">The Beginning 🌸</p>
+      </div>
+
+      <!-- Photo 2 -->
+      <!-- INSERT YOUR PHOTO PATH HERE, e.g., src="images/photo2.jpg" -->
+      <div class="polaroid reveal" style="transition-delay:0.2s">
+        <img src="images/foto2.png" alt="Memory 2" loading="lazy" />
+        <p class="polaroid-caption">Sweet Smiles 💕</p>
+      </div>
+
+      <!-- Photo 3 -->
+      <!-- INSERT YOUR PHOTO PATH HERE, e.g., src="images/photo3.jpg" -->
+      <div class="polaroid reveal" style="transition-delay:0.3s">
+        <img src="images/foto3.png" alt="Memory 3" loading="lazy" />
+        <p class="polaroid-caption">Us & the World 🌏</p>
+      </div>
+
+      <!-- Photo 4 -->
+      <!-- INSERT YOUR PHOTO PATH HERE, e.g., src="images/photo4.jpg" -->
+      <div class="polaroid reveal" style="transition-delay:0.4s">
+        <img src="images/foto4.jpeg" alt="Memory 4" loading="lazy" />
+        <p class="polaroid-caption">Forever & More 💌</p>
+      </div>
+
+    </div>
+
+    <!-- tip -->
+    <p class="text-center font-body text-xs text-mauve mt-8 reveal" style="transition-delay:0.5s">
+      <i class="fa-solid fa-circle-info mr-1"></i>
+      Hover over each photo to bring it to life ✨
+    </p>
+
+  </div>
+</section>
+
+<!-- ====================================================
+     SECTION 5 – LOVE LETTER (Envelope)
+==================================================== -->
+<section class="envelope-section py-24 px-6">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <span class="tag-pill mb-3 inline-block">A Message From My Heart</span>
+      <h2 class="section-heading">A Letter For You</h2>
+      <p class="section-sub mt-2">Tap the envelope to read what I've been meaning to say</p>
+    </div>
+
+    <!-- Envelope -->
+    <div class="flex justify-center mb-8 reveal">
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope" onclick="toggleLetter()">
+          <div class="env-body"></div>
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">💌</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Letter (slides out when envelope opens) -->
+    <div class="letter-container reveal" id="letter-container">
+      <div class="letter-paper letter-lines">
+        <div style="position:relative; z-index:1;">
+          <p class="font-body text-xs text-mauve mb-4 tracking-widest uppercase">
+            <i class="fa-regular fa-calendar mr-1"></i> Six months — and counting forever
+          </p>
+          <p class="letter-text">
+            My Teerak,
+          </p>
+          <br/>
+          <p class="letter-text">
+            สุขสันต์วันครบรอบ 6 เดือนนะที่รัก ไม่น่าเชื่อเลยเนอะว่าเราคุยกันมาครึ่งปีแล้ว ถึงแม้ว่าตั้งแต่เริ่มคบกันมา เราสองคนจะยังไม่เคยได้เจอกันจริง ๆ เลยสักครั้งเดียวก็ตาม...
+          </p>
+          <br/>
+          <p class="letter-text">
+            เค้าอยู่ อินโดนีเซีย เธออยู่ ไทย ระยะทางของเรามันไกลกันมาก แต่ทุก ๆ วันที่เค้าได้ตื่นมาคุยกับเธอผ่านหน้าจอมือถือ ได้ยินเสียงเธอ ได้เห็นรอยยิ้มของเธอผ่านวิดีโอคอล มันทำให้เค้ารู้สึกว่าเธออยู่ข้าง ๆ เค้าเสมอ หน้าจอโทรศัพท์เล็ก ๆ เครื่องนี้แหละที่เป็นความสุขที่ใหญ่ที่สุดในชีวิตเค้าตลอด 6 เดือนที่ผ่านมา
+          </p>
+          <br/>
+          <p class="letter-text">
+            ขอบคุณนะที่จับมือเค้าไว้แน่น ๆ แม้เราจะยังไม่เคยสัมผัสตัวจริงกันเลย ขอบคุณที่ซื่อสัตย์ อดทน และคอยเป็นกำลังใจให้กันในทุก ๆ วัน เค้าโชคดีที่สุดที่มีเธอเข้ามาในชีวิต
+          </p>
+          <br/>
+          <p class="letter-text">
+            ครบรอบ 6 เดือนแล้วนะคนดี เค้าจะตั้งใจเก็บเงินและทำหน้าที่ของตัวเองให้ดีที่สุด เพื่อวันนึงที่เราจะได้เจอกันจริง ๆ เป็นครั้งแรก วันนั้นเค้าจะกอดเธอให้แน่นที่สุดให้สมกับความคิดถึงผ่านหน้าจอนี้เลยนะ รักเธอที่สุดในโลกครับ 🤍
+          </p>
+          <br/>
+          <p class="letter-closing">
+            With all my love, always 🤍
+          </p>
+          <!-- ↑ PERSONALISE THE LETTER ABOVE WITH YOUR OWN WORDS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================
+     SECTION 6 – MUSIC PLAYER (Jukebox)
+==================================================== -->
+<section class="player-section py-24 px-6">
+  <div class="max-w-xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <span class="tag-pill mb-3 inline-block" style="border-color:rgba(255,182,193,0.3); color:#fadadd; background:rgba(255,182,193,0.12);">Our Soundtrack</span>
+      <h2 class="section-heading" style="color:#fadadd;">Couple Jukebox</h2>
+      <p class="section-sub mt-2" style="color:#e8a0b4;">The song that plays whenever I think of you</p>
+    </div>
+
+    <!-- Player card -->
+    <div class="player-card reveal">
+
+      <!-- Vinyl + needle -->
+      <div class="vinyl-wrapper mb-6">
+        <div class="vinyl" id="vinyl-disc">
+          <div class="vinyl-center">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+        <div class="needle-wrapper" id="needle">
+          <div class="needle-arm">
+            <div class="needle-tip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Song info -->
+      <!-- CHANGE SONG TITLE & ARTIST BELOW -->
+      <p class="song-title mb-1" id="song-title">ดาวหางฮัลเลย์ Halley's Comet</p>
+      <p class="song-artist mb-5" id="song-artist">fellow fellow</p>
+
+      <!-- Progress bar -->
+      <div class="flex items-center gap-3 mb-1">
+        <span class="time-label" id="time-current">0:00</span>
+        <div class="progress-track flex-1" id="progress-track" onclick="seekAudio(event)">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="time-label" id="time-total">3:30</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center justify-center gap-4 mt-5">
+        <button class="ctrl-btn" onclick="prevSong()" title="Previous">
+          <i class="fa-solid fa-backward-step"></i>
+        </button>
+        <button class="ctrl-btn play-btn" id="play-btn" onclick="togglePlay()" title="Play / Pause">
+          <i class="fa-solid fa-play" id="play-icon"></i>
+        </button>
+        <button class="ctrl-btn" onclick="nextSong()" title="Next">
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="flex items-center gap-3 mt-5">
+        <i class="fa-solid fa-volume-low text-sm" style="color:#e8a0b4;"></i>
+        <input type="range" min="0" max="100" value="80" id="volume-slider"
+               class="flex-1 accent-blush h-1 cursor-pointer"
+               oninput="setVolume(this.value)" />
+        <i class="fa-solid fa-volume-high text-sm" style="color:#e8a0b4;"></i>
+      </div>
+
+      <!-- Audio element -->
+      <!--
+        INSERT YOUR AUDIO FILE PATH BELOW.
+        Example: <source src="music/our-song.mp3" type="audio/mpeg">
+        You can use any .mp3 or .ogg file stored alongside index.html.
+      -->
+      <audio id="audio-player" preload="metadata">
+        <source src="music/fellow fellow - ดาวหางฮัลเลย์ Halley's Comet.mp3" type="audio/mpeg">
+        <!-- FALLBACK: add your song file path above -->
+      </audio>
+
+      <!-- File picker helper (dev only — remove in production) -->
+      <div class="mt-4 text-center">
+        <label class="cursor-pointer text-xs" style="color:#e8a0b4;">
+          <i class="fa-solid fa-folder-open mr-1"></i>
+          Load audio file to test &nbsp;
+          <input type="file" accept="audio/*" id="audio-file-input"
+                 class="hidden" onchange="loadLocalAudio(this)" />
+        </label>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+==================================================== -->
+<footer class="footer-bg py-14 px-6 text-center">
+  <p class="font-script text-4xl text-blush mb-3">Made with ∞ love</p>
+  <p class="font-body text-sm text-mauve mb-1">Yogyakarta 🇮🇩 &nbsp;✈️&nbsp; Nakhon Ratchasima 🇹🇭</p>
+  <p class="font-body text-xs text-mauve/60 mt-4">
+    Happy 6 Months, My Beautiful Teerak 💕 &nbsp;·&nbsp; Here's to forever
+  </p>
+  <div class="flex justify-center gap-3 mt-6">
+    <i class="fa-solid fa-heart text-blush animate-pulse"></i>
+    <i class="fa-solid fa-heart text-crimson animate-pulse" style="animation-delay:0.3s"></i>
+    <i class="fa-solid fa-heart text-blush animate-pulse" style="animation-delay:0.6s"></i>
+  </div>
+</footer>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+<script>
+/* =============================================
+   1. FLOATING PARTICLES (Hearts + Petals)
+============================================= */
+(function initParticles() {
+  const canvas  = document.getElementById('particle-canvas');
+  const ctx     = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Particle types
+  const EMOJIS = ['🌸', '💕', '🌺', '✨', '💗', '🌷', '💖'];
+
+  function createParticle() {
+    return {
+      x:      Math.random() * W,
+      y:      -40,
+      size:   10 + Math.random() * 16,
+      speed:  0.5 + Math.random() * 1.2,
+      drift:  (Math.random() - 0.5) * 0.6,
+      opacity: 0.4 + Math.random() * 0.5,
+      spin:   (Math.random() - 0.5) * 0.04,
+      angle:  Math.random() * Math.PI * 2,
+      emoji:  EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+    };
+  }
+
+  // Seed initial particles
+  for (let i = 0; i < 18; i++) {
+    const p = createParticle();
+    p.y = Math.random() * H;  // scatter on load
+    particles.push(p);
+  }
+
+  let spawnTimer = 0;
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Spawn
+    spawnTimer++;
+    if (spawnTimer > 90) { particles.push(createParticle()); spawnTimer = 0; }
+
+    particles.forEach((p, i) => {
+      p.y     += p.speed;
+      p.x     += p.drift;
+      p.angle += p.spin;
+
+      ctx.save();
+      ctx.globalAlpha = p.opacity;
+      ctx.font        = `${p.size}px serif`;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillText(p.emoji, -p.size / 2, p.size / 2);
+      ctx.restore();
+
+      // Remove when off-screen
+      if (p.y > H + 50) particles.splice(i, 1);
+    });
+
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* =============================================
+   2. TYPEWRITER EFFECT
+============================================= */
+(function initTypewriter() {
+  const messages = [
+    "You make every day brighter, even from thousands of km away… 🌟",
+    "Saranghae. Te amo. ฉันรักคุณ. I love you. 💕",
+    "Every good-morning text is my favourite part of the day ☀️",
+    "This distance is temporary. Our love is permanent. ✈️💌",
+    "Can't wait to hold your hand in person, My Teerak 🌸",
+  ];
+
+  const el     = document.getElementById('typewriter');
+  let   mIdx   = 0;
+  let   cIdx   = 0;
+  let   typing = true;
+
+  function tick() {
+    const msg = messages[mIdx];
+    if (typing) {
+      el.textContent = msg.slice(0, ++cIdx);
+      if (cIdx === msg.length) { typing = false; setTimeout(tick, 2400); return; }
+      setTimeout(tick, 60);
+    } else {
+      el.textContent = msg.slice(0, --cIdx);
+      if (cIdx === 0) { typing = true; mIdx = (mIdx + 1) % messages.length; setTimeout(tick, 400); return; }
+      setTimeout(tick, 30);
+    }
+  }
+  tick();
+})();
+
+/* =============================================
+   3. ANIMATED COUNTERS
+============================================= */
+(function initCounters() {
+  const targets = { 'cnt-months': 6, 'cnt-days': 180, 'cnt-hours': 4320 };
+
+  function animateCounter(id, target) {
+    const el       = document.getElementById(id);
+    const duration = 1800;
+    const step     = 16;
+    const steps    = duration / step;
+    const increment = target / steps;
+    let   current  = 0;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { el.textContent = target.toLocaleString() + (id === 'cnt-hours' ? '+' : ''); clearInterval(timer); return; }
+      el.textContent = Math.floor(current).toLocaleString();
+    }, step);
+  }
+
+  // Fire when section enters viewport
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        Object.entries(targets).forEach(([id, val]) => animateCounter(id, val));
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+
+  const section = document.getElementById('cnt-months').closest('section');
+  if (section) observer.observe(section);
+})();
+
+/* =============================================
+   4. ENVELOPE / LETTER TOGGLE
+============================================= */
+function toggleLetter() {
+  const env    = document.getElementById('envelope');
+  const letter = document.getElementById('letter-container');
+  env.classList.toggle('open');
+  letter.classList.toggle('open');
+
+  // Scroll to letter if opening
+  if (letter.classList.contains('open')) {
+    setTimeout(() => {
+      letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 400);
+  }
+}
+
+/* =============================================
+   5. MUSIC PLAYER
+============================================= */
+const audioEl       = document.getElementById('audio-player');
+const vinylDisc     = document.getElementById('vinyl-disc');
+const needle        = document.getElementById('needle');
+const playIcon      = document.getElementById('play-icon');
+const progressFill  = document.getElementById('progress-fill');
+const timeCurrent   = document.getElementById('time-current');
+const timeTotal     = document.getElementById('time-total');
+
+let   isPlaying     = false;
+let   fakeTimer     = null;   // Used when no real audio src is loaded
+let   fakeProgress  = 0;
+const FAKE_DURATION = 210;    // 3:30 in seconds – matches default display
+
+// Helper: format seconds → "M:SS"
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+// Update real audio time
+audioEl.addEventListener('timeupdate', () => {
+  if (!audioEl.duration) return;
+  const pct = (audioEl.currentTime / audioEl.duration) * 100;
+  progressFill.style.width = pct + '%';
+  timeCurrent.textContent  = formatTime(audioEl.currentTime);
+  timeTotal.textContent    = formatTime(audioEl.duration);
+});
+
+audioEl.addEventListener('loadedmetadata', () => {
+  timeTotal.textContent = formatTime(audioEl.duration);
+});
+
+audioEl.addEventListener('ended', () => { resetPlayer(); });
+
+function startFakeTimer() {
+  fakeTimer = setInterval(() => {
+    fakeProgress++;
+    if (fakeProgress >= FAKE_DURATION) { fakeProgress = 0; resetPlayer(); return; }
+    const pct = (fakeProgress / FAKE_DURATION) * 100;
+    progressFill.style.width = pct + '%';
+    timeCurrent.textContent  = formatTime(fakeProgress);
+  }, 1000);
+}
+
+function stopFakeTimer() {
+  clearInterval(fakeTimer);
+  fakeTimer = null;
+}
+
+function hasRealSrc() {
+  // Returns true if a usable audio source is loaded
+  return audioEl.readyState > 0 && audioEl.duration > 0;
+}
+
+function togglePlay() {
+  isPlaying ? pausePlayer() : playPlayer();
+}
+
+function playPlayer() {
+  isPlaying = true;
+  vinylDisc.classList.add('playing');
+  needle.classList.add('on-vinyl');
+  playIcon.className = 'fa-solid fa-pause';
+
+  if (hasRealSrc()) {
+    audioEl.play().catch(() => startFakeTimer());
+  } else {
+    startFakeTimer();
+  }
+}
+
+function pausePlayer() {
+  isPlaying = false;
+  vinylDisc.classList.remove('playing');
+  needle.classList.remove('on-vinyl');
+  playIcon.className = 'fa-solid fa-play';
+
+  if (hasRealSrc()) audioEl.pause();
+  stopFakeTimer();
+}
+
+function resetPlayer() {
+  pausePlayer();
+  fakeProgress = 0;
+  progressFill.style.width = '0%';
+  timeCurrent.textContent  = '0:00';
+  if (hasRealSrc()) audioEl.currentTime = 0;
+}
+
+function prevSong() { resetPlayer(); }
+function nextSong() { resetPlayer(); }
+
+function setVolume(val) {
+  audioEl.volume = val / 100;
+}
+
+function seekAudio(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct  = (e.clientX - rect.left) / rect.width;
+
+  if (hasRealSrc()) {
+    audioEl.currentTime = pct * audioEl.duration;
+  } else {
+    fakeProgress = Math.floor(pct * FAKE_DURATION);
+    progressFill.style.width = (pct * 100) + '%';
+    timeCurrent.textContent  = formatTime(fakeProgress);
+  }
+}
+
+// Load local audio file for testing
+function loadLocalAudio(input) {
+  if (!input.files || !input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  audioEl.src = url;
+  const name  = input.files[0].name.replace(/\.[^/.]+$/, '');
+  document.getElementById('song-title').textContent = name;
+  resetPlayer();
+}
+
+/* =============================================
+   6. SCROLL REVEAL (IntersectionObserver)
+============================================= */
+(function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  const io    = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  items.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
